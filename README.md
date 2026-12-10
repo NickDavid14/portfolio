@@ -6,24 +6,47 @@ Sou estudante de **Engenharia de Computação na UFC** e técnico em informátic
 
 ## O que tem aqui
 
+- **Hero:** meu nome animado letra por letra, uma polaroid que dá pra arrastar e números que contam sozinhos.
 - **Sobre mim:** quem eu sou, como trabalho e os idiomas que falo.
 - **`git log` da minha trajetória:** experiências e formação contadas como commits.
-- **Projetos:** carregados ao vivo da API do GitHub, direto dos meus repositórios públicos.
-- **Caixa de ferramentas:** a minha stack em formato de `package.json`, mais os certificados.
-- **Contato:** e-mail, GitHub e LinkedIn.
-- **Easter egg:** aperte `` ` `` (crase) no site para abrir um terminal com alguns comandos 👀
+- **Projetos:** carregados da API do GitHub no servidor, com cache de uma hora.
+- **Caixa de ferramentas:** minha stack em formato de `package.json`, mais os certificados.
+- **Contato:** e-mail com cópia em um clique, GitHub e LinkedIn.
+- **Terminal:** aperte `Ctrl K` (ou `` ` ``) para navegar pelo site por comandos 👀
 
-## Tecnologias
+## Stack
 
-HTML, CSS e JavaScript puros, sem framework e sem template. Tipografia com Bricolage Grotesque, Instrument Serif e JetBrains Mono. Tem tema claro e escuro.
+| Camada | Tecnologias |
+| --- | --- |
+| Framework | [Next.js 16](https://nextjs.org) (App Router, Cache Components) + React 19 |
+| Linguagem | TypeScript |
+| Estilo | [Tailwind CSS 4](https://tailwindcss.com) |
+| Componentes | [shadcn/ui](https://ui.shadcn.com) (Radix) e [Magic UI](https://magicui.design) |
+| Animações | [Motion](https://motion.dev) |
+| Extras | [cmdk](https://cmdk.paco.me) no terminal, [Sonner](https://sonner.emilkowal.ski) nos avisos, [Lucide](https://lucide.dev) nos ícones |
+
+## Estrutura
+
+```
+src/
+├── app/                 layout, página e estilos globais
+├── components/
+│   ├── sections/        uma seção da página por arquivo
+│   └── ui/              componentes do shadcn/ui e do Magic UI
+├── content/profile.ts   todos os textos e dados do portfólio
+└── lib/                 integração com a API do GitHub e utilitários
+```
+
+Para mudar textos, experiências ou a stack, basta editar `src/content/profile.ts`.
 
 ## Rodando localmente
 
-Não precisa instalar nada. Abra o `index.html` no navegador ou suba um servidor estático:
-
 ```bash
-npx http-server . -p 5173
+npm install
+npm run dev
 ```
+
+Depois é só abrir [http://localhost:3000](http://localhost:3000).
 
 ## Contato
 

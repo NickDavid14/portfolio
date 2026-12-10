@@ -1,0 +1,100 @@
+import { AwardIcon } from "lucide-react"
+
+import { Reveal } from "@/components/reveal"
+import { SectionHeading } from "@/components/section-heading"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
+import { certificates, stack } from "@/content/profile"
+import { cn } from "@/lib/utils"
+
+const categoryLabels: Record<keyof typeof stack, string> = {
+  front: "interfaces",
+  back: "servidores e APIs",
+  data: "dados e ORM",
+  langs: "linguagens",
+  tools: "dia a dia",
+}
+
+function PackageJson() {
+  const entries = Object.entries(stack) as [keyof typeof stack, readonly string[]][]
+
+  return (
+    <pre className="overflow-x-auto rounded-3xl bg-terminal p-7 font-mono text-[12px] leading-[1.9] text-[#d8dbe6] shadow-[10px_10px_0_var(--sun)] md:text-sm">
+      <code>
+        <span className="text-[#6c7796]">{"// package.json — nicolas-david"}</span>
+        {"\n{\n  "}
+        <span className="text-[#ff9f75]">&quot;name&quot;</span>: <span className="text-[#9fe3c2]">&quot;nicolas-david&quot;</span>
+        {",\n  "}
+        <span className="text-[#ff9f75]">&quot;dependencies&quot;</span>
+        {": {\n"}
+        {entries.map(([category, items], entryIndex) => (
+          <span key={category}>
+            {"    "}
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <span className="cursor-help text-[#ff9f75] underline decoration-dotted underline-offset-4">
+                  &quot;{category}&quot;
+                </span>
+              </TooltipTrigger>
+              <TooltipContent>{categoryLabels[category]}</TooltipContent>
+            </Tooltip>
+            {": ["}
+            {items.map((item, itemIndex) => (
+              <span key={item}>
+                <span className="rounded px-0.5 text-[#9fe3c2] transition-colors hover:bg-[#9fe3c2] hover:text-terminal">
+                  &quot;{item}&quot;
+                </span>
+                {itemIndex < items.length - 1 && ", "}
+              </span>
+            ))}
+            {"]"}
+            {entryIndex < entries.length - 1 && ","}
+            {"\n"}
+          </span>
+        ))}
+        {"  },\n  "}
+        <span className="text-[#ff9f75]">&quot;devDependencies&quot;</span>
+        {": { "}
+        <span className="text-[#ff9f75]">&quot;café&quot;</span>: <span className="text-[#9fe3c2]">&quot;^∞&quot;</span>
+        {" }\n}"}
+      </code>
+    </pre>
+  )
+}
+
+export function Toolbox() {
+  return (
+    <section id="stack" className="scroll-mt-20 px-4 py-20 md:px-14 md:py-32">
+      <SectionHeading index="04" title={<>Minha <em>caixa de ferramentas</em></>} />
+
+      <div className="grid items-start gap-12 lg:grid-cols-[1.5fr_1fr] lg:gap-20">
+        <Reveal>
+          <PackageJson />
+        </Reveal>
+
+        <div>
+          <h3 className="mb-4 font-mono text-xs font-semibold text-sun">certificados</h3>
+          <div className="space-y-4">
+            {certificates.map((certificate, index) => (
+              <Reveal key={certificate.title} delay={index * 0.1}>
+                <article
+                  className={cn(
+                    "relative flex items-center gap-4 rounded-2xl border-2 border-dashed border-foreground px-6 py-5 transition-transform duration-300 hover:translate-x-1.5 hover:rotate-0",
+                    index % 2 === 0 ? "-rotate-1" : "rotate-[1.2deg]",
+                    "before:absolute before:top-1/2 before:-left-[11px] before:size-5 before:-translate-y-1/2 before:rounded-full before:border-2 before:border-dashed before:border-foreground before:bg-background before:[clip-path:inset(0_0_0_50%)]",
+                    "after:absolute after:top-1/2 after:-right-[11px] after:size-5 after:-translate-y-1/2 after:rounded-full after:border-2 after:border-dashed after:border-foreground after:bg-background after:[clip-path:inset(0_50%_0_0)]"
+                  )}
+                >
+                  <AwardIcon className="size-6 shrink-0 text-sun" />
+                  <div>
+                    <span className="block font-mono text-xs text-muted-foreground">{certificate.issuer}</span>
+                    <strong className="text-xl tracking-tight">{certificate.title}</strong>
+                  </div>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
