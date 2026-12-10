@@ -16,7 +16,7 @@ export function Projects({ projects, live, total }: ProjectsResult) {
           <a
             href={`${profile.links.github}?tab=repositories`}
             target="_blank"
-            rel="noopener"
+            rel="noopener noreferrer"
             className="border-b border-brand font-mono text-xs transition-colors hover:text-brand"
           >
             ver tudo no github ↗
@@ -36,7 +36,7 @@ export function Projects({ projects, live, total }: ProjectsResult) {
             <a
               href={project.url}
               target="_blank"
-              rel="noopener"
+              rel="noopener noreferrer"
               className="group grid grid-cols-[32px_1fr_auto] items-center gap-x-4 gap-y-2 border-b px-1 py-6 transition-all duration-300 hover:bg-foreground hover:px-5 hover:text-background md:grid-cols-[56px_1.1fr_1.4fr_auto] md:gap-6 md:py-7 md:hover:px-7"
             >
               <span className="font-mono text-xs text-brand">{String(index + 1).padStart(2, "0")}</span>

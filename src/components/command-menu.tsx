@@ -110,14 +110,14 @@ export function CommandMenuProvider({ children }: { children: ReactNode }) {
             <CommandGroup heading="open ./links">
               <CommandItem
                 value="github"
-                onSelect={() => run(() => window.open(profile.links.github, "_blank", "noopener"))}
+                onSelect={() => run(() => window.open(profile.links.github, "_blank", "noopener,noreferrer"))}
               >
                 <GitHubIcon />
                 GitHub
               </CommandItem>
               <CommandItem
                 value="linkedin"
-                onSelect={() => run(() => window.open(profile.links.linkedin, "_blank", "noopener"))}
+                onSelect={() => run(() => window.open(profile.links.linkedin, "_blank", "noopener,noreferrer"))}
               >
                 <LinkedInIcon />
                 LinkedIn
@@ -155,7 +155,7 @@ export function CommandMenuProvider({ children }: { children: ReactNode }) {
               <CommandItem
                 value="sudo contratar"
                 onSelect={() =>
-                  run(() => toast("permissão negada.", { description: "mas dá pra me contratar sem sudo 😉" }))
+                  run(() => toast("permissão negada.", { description: "mas dá pra me contratar sem sudo" }))
                 }
               >
                 <TerminalIcon />

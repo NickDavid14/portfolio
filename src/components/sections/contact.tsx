@@ -54,7 +54,7 @@ export function Contact() {
               size="lg"
               className="group/social h-12 rounded-full border-[1.5px] border-foreground px-6 text-base font-semibold hover:bg-foreground hover:text-background"
             >
-              <a href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noopener">
+              <a href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer">
                 <Icon className="size-4" />
                 {label}
                 <ArrowUpRightIcon className="transition-transform group-hover/social:translate-x-0.5 group-hover/social:-translate-y-0.5 group-hover/social:text-brand" />

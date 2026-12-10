@@ -12,7 +12,7 @@ Sou estudante de **Engenharia de Computação na UFC** e técnico em informátic
 - **Projetos:** carregados da API do GitHub no servidor, com cache de uma hora.
 - **Caixa de ferramentas:** minha stack em formato de `package.json`, mais os certificados.
 - **Contato:** e-mail com cópia em um clique, GitHub e LinkedIn.
-- **Terminal:** aperte `Ctrl K` (ou `` ` ``) para navegar pelo site por comandos 👀
+- **Terminal:** aperte `Ctrl K` (ou `` ` ``) para navegar pelo site por comandos
 
 ## Stack
 
