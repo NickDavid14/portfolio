@@ -19,7 +19,7 @@ export default async function Home() {
         <div className="absolute -inset-1/2 animate-grain bg-[url('/grain.svg')]" />
       </div>
       <SiteHeader />
-      <main>
+      <main className="overflow-x-clip">
         <Hero repoCount={projects.total} />
         <StackMarquee />
         <About />

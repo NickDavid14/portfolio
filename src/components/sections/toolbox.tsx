@@ -18,7 +18,7 @@ function PackageJson() {
   const entries = Object.entries(stack) as [keyof typeof stack, readonly string[]][]
 
   return (
-    <pre className="overflow-x-auto rounded-3xl bg-terminal p-7 font-mono text-[12px] leading-[1.9] text-code-text shadow-[10px_10px_0_var(--brand)] md:text-sm">
+    <pre className="overflow-x-auto rounded-3xl bg-terminal p-5 font-mono break-words whitespace-pre-wrap sm:p-7 md:whitespace-pre text-[12px] leading-[1.9] text-code-text shadow-[10px_10px_0_var(--brand)] md:text-sm">
       <code>
         <span className="text-code-muted">{"// package.json — nicolas-david"}</span>
         {"\n{\n  "}
@@ -66,7 +66,7 @@ export function Toolbox() {
     <section id="stack" className="scroll-mt-20 px-4 py-20 md:px-14 md:py-32">
       <SectionHeading index="04" title={<>Minha <em>caixa de ferramentas</em></>} />
 
-      <div className="grid items-start gap-12 lg:grid-cols-[1.5fr_1fr] lg:gap-20">
+      <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-12 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-20">
         <Reveal>
           <PackageJson />
         </Reveal>

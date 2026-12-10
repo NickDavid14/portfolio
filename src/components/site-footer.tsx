@@ -9,7 +9,6 @@ export async function SiteFooter() {
       <span>
         © {new Date().getFullYear()} {profile.name}
       </span>
-      <span>feito à mão com Next.js, Tailwind e café</span>
       <CommandMenuTrigger label="abrir terminal" />
     </footer>
   )

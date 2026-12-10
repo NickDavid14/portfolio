@@ -1,7 +1,7 @@
 "use client"
 
 import Image from "next/image"
-import { useRef } from "react"
+import { useRef, useSyncExternalStore } from "react"
 import { motion } from "motion/react"
 import { ArrowDownRightIcon, MoveIcon } from "lucide-react"
 
@@ -48,10 +48,27 @@ function OrbitBadge() {
   )
 }
 
+const dragQuery = "(min-width: 1024px) and (hover: hover) and (pointer: fine)"
+
+function subscribeToDragQuery(onChange: () => void) {
+  const media = window.matchMedia(dragQuery)
+  media.addEventListener("change", onChange)
+  return () => media.removeEventListener("change", onChange)
+}
+
+function useCanDrag() {
+  return useSyncExternalStore(
+    subscribeToDragQuery,
+    () => window.matchMedia(dragQuery).matches,
+    () => false
+  )
+}
+
 type Stat = { value: number; label: string }
 
 export function Hero({ repoCount }: { repoCount: number }) {
   const constraintsRef = useRef<HTMLDivElement>(null)
+  const canDrag = useCanDrag()
 
   const stats: Stat[] = [
     { value: 3, label: "projetos profissionais" },
@@ -107,15 +124,15 @@ export function Hero({ repoCount }: { repoCount: number }) {
         </motion.p>
 
         <motion.figure
-          drag
+          drag={canDrag}
           dragConstraints={constraintsRef}
           dragElastic={0.2}
-          whileHover={{ rotate: -2, scale: 1.04 }}
+          whileHover={canDrag ? { rotate: -2, scale: 1.04 } : undefined}
           whileDrag={{ scale: 1.08, rotate: 0, cursor: "grabbing" }}
           initial={{ opacity: 0, rotate: 12, y: 40 }}
           animate={{ opacity: 1, rotate: 4, y: 0 }}
           transition={{ delay: 0.6, type: "spring", stiffness: 120, damping: 14 }}
-          className="relative z-10 w-44 cursor-grab justify-self-end bg-[#fffdf8] p-2.5 pb-3.5 shadow-[0_18px_40px_-18px_rgba(0,0,0,0.45)] md:w-48 lg:absolute lg:top-36 lg:right-14 lg:w-56 xl:right-24"
+          className="relative z-10 w-44 justify-self-end lg:cursor-grab bg-[#fffdf8] p-2.5 pb-3.5 shadow-[0_18px_40px_-18px_rgba(0,0,0,0.45)] md:w-48 lg:absolute lg:top-36 lg:right-14 lg:w-56 xl:right-24"
         >
           <Image
             src={profile.avatar}
@@ -129,10 +146,12 @@ export function Hero({ repoCount }: { repoCount: number }) {
           <figcaption className="mt-2 text-center font-heading text-sm leading-tight font-medium text-[#161415]">
             eu, provavelmente pensando em código
           </figcaption>
-          <span className="absolute -top-3 -left-3 flex items-center gap-1 rounded-full bg-ink px-2 py-1 font-mono text-[10px] text-paper">
-            <MoveIcon className="size-3" />
-            me arrasta
-          </span>
+          {canDrag && (
+            <span className="absolute -top-3 -left-3 flex items-center gap-1 rounded-full bg-ink px-2 py-1 font-mono text-[10px] text-paper">
+              <MoveIcon className="size-3" />
+              me arrasta
+            </span>
+          )}
         </motion.figure>
 
         <OrbitBadge />
