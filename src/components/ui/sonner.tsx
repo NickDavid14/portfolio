@@ -14,7 +14,7 @@ export function Toaster(props: ToasterProps) {
       theme={resolvedTheme}
       className="toaster group"
       icons={{
-        success: <CircleCheckIcon className="size-4 text-mint" />,
+        success: <CircleCheckIcon className="size-4 text-pop" />,
         info: <InfoIcon className="size-4" />,
         warning: <TriangleAlertIcon className="size-4" />,
         error: <OctagonXIcon className="size-4" />,

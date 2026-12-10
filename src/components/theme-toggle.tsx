@@ -12,7 +12,7 @@ export function ThemeToggle() {
   return (
     <Tooltip>
       <TooltipTrigger asChild>
-        <Button variant="outline" size="icon-sm" onClick={toggleTheme} aria-label="Alternar tema" className="rounded-full">
+        <Button variant="ghost" size="icon-sm" onClick={toggleTheme} aria-label="Alternar tema" className="rounded-full">
           <SunIcon className="hidden dark:block" />
           <MoonIcon className="dark:hidden" />
         </Button>

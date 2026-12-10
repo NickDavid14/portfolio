@@ -15,10 +15,9 @@ export default async function Home() {
 
   return (
     <CommandMenuProvider>
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed -inset-1/2 z-50 animate-grain bg-[url('/grain.svg')] opacity-[0.07]"
-      />
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-50 overflow-hidden opacity-[0.07]">
+        <div className="absolute -inset-1/2 animate-grain bg-[url('/grain.svg')]" />
+      </div>
       <SiteHeader />
       <main>
         <Hero repoCount={projects.total} />

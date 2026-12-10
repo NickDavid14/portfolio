@@ -27,6 +27,7 @@ import {
 import { Button } from "@/components/ui/button"
 import { GitHubIcon, LinkedInIcon } from "@/components/icons"
 import { useTheme } from "@/components/theme-provider"
+import { palettes } from "@/content/palettes"
 import { profile } from "@/content/profile"
 import { cn } from "@/lib/utils"
 
@@ -59,7 +60,7 @@ export async function copyEmail() {
 
 export function CommandMenuProvider({ children }: { children: ReactNode }) {
   const [isOpen, setIsOpen] = useState(false)
-  const { toggleTheme } = useTheme()
+  const { toggleTheme, palette, setPalette } = useTheme()
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -121,6 +122,24 @@ export function CommandMenuProvider({ children }: { children: ReactNode }) {
                 <LinkedInIcon />
                 LinkedIn
               </CommandItem>
+            </CommandGroup>
+            <CommandSeparator />
+            <CommandGroup heading="set --paleta">
+              {palettes.map((item) => (
+                <CommandItem
+                  key={item.id}
+                  value={`paleta ${item.name} ${item.description}`}
+                  onSelect={() => run(() => setPalette(item.id))}
+                >
+                  <span className="flex -space-x-1">
+                    {item.swatch.slice(0, 3).map((color) => (
+                      <span key={color} className="size-3 rounded-full ring-1 ring-background" style={{ backgroundColor: color }} />
+                    ))}
+                  </span>
+                  {item.name}
+                  {palette === item.id && <CommandShortcut>atual</CommandShortcut>}
+                </CommandItem>
+              ))}
             </CommandGroup>
             <CommandSeparator />
             <CommandGroup heading="exec">

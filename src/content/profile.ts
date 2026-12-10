@@ -42,13 +42,14 @@ export type Commit = {
   title: string
   subtitle: string
   diff: DiffLine[]
+  year: string
   head?: boolean
-  root?: boolean
 }
 
 export const commits: Commit[] = [
   {
     hash: "a7f3c21",
+    year: "2026",
     branch: "HEAD → atlas",
     period: "08/2026 – 11/2026",
     title: "Atlas",
@@ -62,6 +63,7 @@ export const commits: Commit[] = [
   },
   {
     hash: "e19b04d",
+    year: "2026",
     branch: "ufc",
     period: "2026 – 2030",
     title: "Universidade Federal do Ceará",
@@ -73,12 +75,12 @@ export const commits: Commit[] = [
   },
   {
     hash: "5cd2e88",
+    year: "2025",
     branch: "amontada-valley",
     period: "10/2025 – 12/2025 · 2026",
     title: "Amontada Valley",
     subtitle: "Front-end → Full-stack",
     diff: [
-      { type: "del", text: "página antiga" },
       { type: "add", text: "refatoração completa com componentes React" },
       { type: "add", text: "design no Figma antes da primeira linha de código" },
       { type: "add", text: "formação em desenvolvimento full-stack" },
@@ -86,6 +88,7 @@ export const commits: Commit[] = [
   },
   {
     hash: "0b9a4f1",
+    year: "2025",
     branch: "estágio",
     period: "07/2025 – 10/2025",
     title: "Xplora Startup",
@@ -98,11 +101,11 @@ export const commits: Commit[] = [
   },
   {
     hash: "1n1t000",
+    year: "2023",
     branch: "main",
     period: "2023 – 2025",
     title: "EEEP Luiz Gonzaga Fonseca Mota",
     subtitle: "Técnico em Informática",
-    root: true,
     diff: [{ type: "add", text: "git init — o primeiro commit de tudo" }],
   },
 ]
@@ -114,19 +117,6 @@ export const stack = {
   langs: ["TypeScript", "JavaScript", "Python"],
   tools: ["Git", "GitHub", "Vite", "Figma"],
 } as const
-
-export const marqueeItems = [
-  "React",
-  "Next.js",
-  "TypeScript",
-  "Node.js",
-  "Prisma",
-  "Tailwind",
-  "Fastify",
-  "Supabase",
-  "Figma",
-  "Python",
-] as const
 
 export const certificates = [
   { issuer: "Rocketseat", title: "T5 — Fullstack" },

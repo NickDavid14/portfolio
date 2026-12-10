@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next"
-import { Bricolage_Grotesque, Instrument_Serif, JetBrains_Mono } from "next/font/google"
+import { Funnel_Display, Funnel_Sans, JetBrains_Mono } from "next/font/google"
 
 import { ThemeProvider, themeInitScript } from "@/components/theme-provider"
 import { TooltipProvider } from "@/components/ui/tooltip"
@@ -7,16 +7,14 @@ import { Toaster } from "@/components/ui/sonner"
 import { profile } from "@/content/profile"
 import "./globals.css"
 
-const bricolage = Bricolage_Grotesque({
-  variable: "--font-bricolage",
+const funnelDisplay = Funnel_Display({
+  variable: "--font-funnel-display",
   subsets: ["latin"],
 })
 
-const instrument = Instrument_Serif({
-  variable: "--font-instrument",
+const funnelSans = Funnel_Sans({
+  variable: "--font-funnel-sans",
   subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
 })
 
 const jetbrains = JetBrains_Mono({
@@ -39,8 +37,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f3eee4" },
-    { media: "(prefers-color-scheme: dark)", color: "#0f1626" },
+    { media: "(prefers-color-scheme: light)", color: "#f4f1ea" },
+    { media: "(prefers-color-scheme: dark)", color: "#061e25" },
   ],
 }
 
@@ -49,7 +47,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="pt-BR"
       suppressHydrationWarning
-      className={`${bricolage.variable} ${instrument.variable} ${jetbrains.variable}`}
+      className={`${funnelDisplay.variable} ${funnelSans.variable} ${jetbrains.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />

@@ -18,20 +18,20 @@ function PackageJson() {
   const entries = Object.entries(stack) as [keyof typeof stack, readonly string[]][]
 
   return (
-    <pre className="overflow-x-auto rounded-3xl bg-terminal p-7 font-mono text-[12px] leading-[1.9] text-[#d8dbe6] shadow-[10px_10px_0_var(--sun)] md:text-sm">
+    <pre className="overflow-x-auto rounded-3xl bg-terminal p-7 font-mono text-[12px] leading-[1.9] text-code-text shadow-[10px_10px_0_var(--brand)] md:text-sm">
       <code>
-        <span className="text-[#6c7796]">{"// package.json — nicolas-david"}</span>
+        <span className="text-code-muted">{"// package.json — nicolas-david"}</span>
         {"\n{\n  "}
-        <span className="text-[#ff9f75]">&quot;name&quot;</span>: <span className="text-[#9fe3c2]">&quot;nicolas-david&quot;</span>
+        <span className="text-code-key">&quot;name&quot;</span>: <span className="text-code-string">&quot;nicolas-david&quot;</span>
         {",\n  "}
-        <span className="text-[#ff9f75]">&quot;dependencies&quot;</span>
+        <span className="text-code-key">&quot;dependencies&quot;</span>
         {": {\n"}
         {entries.map(([category, items], entryIndex) => (
           <span key={category}>
             {"    "}
             <Tooltip>
               <TooltipTrigger asChild>
-                <span className="cursor-help text-[#ff9f75] underline decoration-dotted underline-offset-4">
+                <span className="cursor-help text-code-key underline decoration-dotted underline-offset-4">
                   &quot;{category}&quot;
                 </span>
               </TooltipTrigger>
@@ -40,7 +40,7 @@ function PackageJson() {
             {": ["}
             {items.map((item, itemIndex) => (
               <span key={item}>
-                <span className="rounded px-0.5 text-[#9fe3c2] transition-colors hover:bg-[#9fe3c2] hover:text-terminal">
+                <span className="rounded px-0.5 text-code-string transition-colors hover:bg-code-string hover:text-terminal">
                   &quot;{item}&quot;
                 </span>
                 {itemIndex < items.length - 1 && ", "}
@@ -52,9 +52,9 @@ function PackageJson() {
           </span>
         ))}
         {"  },\n  "}
-        <span className="text-[#ff9f75]">&quot;devDependencies&quot;</span>
+        <span className="text-code-key">&quot;devDependencies&quot;</span>
         {": { "}
-        <span className="text-[#ff9f75]">&quot;café&quot;</span>: <span className="text-[#9fe3c2]">&quot;^∞&quot;</span>
+        <span className="text-code-key">&quot;café&quot;</span>: <span className="text-code-string">&quot;^∞&quot;</span>
         {" }\n}"}
       </code>
     </pre>
@@ -72,7 +72,7 @@ export function Toolbox() {
         </Reveal>
 
         <div>
-          <h3 className="mb-4 font-mono text-xs font-semibold text-sun">certificados</h3>
+          <h3 className="mb-4 font-mono text-xs font-semibold text-brand">certificados</h3>
           <div className="space-y-4">
             {certificates.map((certificate, index) => (
               <Reveal key={certificate.title} delay={index * 0.1}>
@@ -84,7 +84,7 @@ export function Toolbox() {
                     "after:absolute after:top-1/2 after:-right-[11px] after:size-5 after:-translate-y-1/2 after:rounded-full after:border-2 after:border-dashed after:border-foreground after:bg-background after:[clip-path:inset(0_50%_0_0)]"
                   )}
                 >
-                  <AwardIcon className="size-6 shrink-0 text-sun" />
+                  <AwardIcon className="size-6 shrink-0 text-brand" />
                   <div>
                     <span className="block font-mono text-xs text-muted-foreground">{certificate.issuer}</span>
                     <strong className="text-xl tracking-tight">{certificate.title}</strong>

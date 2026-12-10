@@ -17,7 +17,7 @@ const socials = [
 export function Contact() {
   return (
     <section id="contato" className="scroll-mt-20 px-4 pt-20 pb-24 text-center md:px-14 md:pt-32">
-      <p className="font-mono text-xs text-sun">{"// próximo commit?"}</p>
+      <p className="font-mono text-xs text-brand">{"// próximo commit?"}</p>
 
       <motion.h2
         initial={{ opacity: 0, scale: 0.94 }}
@@ -28,7 +28,7 @@ export function Contact() {
       >
         Bora construir
         <br />
-        <em className="font-serif font-normal tracking-tight text-sun">algo juntos?</em>
+        <em className="not-italic text-brand">algo juntos?</em>
       </motion.h2>
 
       <button
@@ -36,7 +36,7 @@ export function Contact() {
         onClick={copyEmail}
         className="group inline-flex flex-col items-center gap-2"
       >
-        <span className="border-b-[3px] border-sun pb-1 text-xl font-semibold tracking-tight break-all transition-colors group-hover:text-sun md:text-4xl">
+        <span className="border-b-[3px] border-brand pb-1 text-xl font-semibold tracking-tight break-all transition-colors group-hover:text-brand md:text-4xl">
           {profile.email}
         </span>
         <span className="flex items-center gap-1.5 font-mono text-xs text-muted-foreground">
@@ -57,7 +57,7 @@ export function Contact() {
               <a href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noopener">
                 <Icon className="size-4" />
                 {label}
-                <ArrowUpRightIcon className="transition-transform group-hover/social:translate-x-0.5 group-hover/social:-translate-y-0.5 group-hover/social:text-sun" />
+                <ArrowUpRightIcon className="transition-transform group-hover/social:translate-x-0.5 group-hover/social:-translate-y-0.5 group-hover/social:text-brand" />
               </a>
             </Button>
           </li>

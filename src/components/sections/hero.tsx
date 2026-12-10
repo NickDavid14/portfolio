@@ -2,7 +2,7 @@
 
 import Image from "next/image"
 import { useRef } from "react"
-import { motion, useScroll, useTransform } from "motion/react"
+import { motion } from "motion/react"
 import { ArrowDownRightIcon, MoveIcon } from "lucide-react"
 
 import { DotPattern } from "@/components/ui/dot-pattern"
@@ -41,7 +41,7 @@ function OrbitBadge() {
           <textPath href="#orbit">aberto a oportunidades · aberto a oportunidades · </textPath>
         </text>
       </svg>
-      <span className="absolute inset-8 grid place-items-center rounded-full bg-sun text-white">
+      <span className="absolute inset-8 grid place-items-center rounded-full bg-brand text-white">
         <ArrowDownRightIcon className="size-7" />
       </span>
     </div>
@@ -52,8 +52,6 @@ type Stat = { value: number; label: string }
 
 export function Hero({ repoCount }: { repoCount: number }) {
   const constraintsRef = useRef<HTMLDivElement>(null)
-  const { scrollY } = useScroll()
-  const titleY = useTransform(scrollY, [0, 600], [0, 120])
 
   const stats: Stat[] = [
     { value: 3, label: "projetos profissionais" },
@@ -63,7 +61,7 @@ export function Hero({ repoCount }: { repoCount: number }) {
   ]
 
   return (
-    <section id="topo" ref={constraintsRef} className="relative isolate overflow-hidden px-4 pt-14 pb-12 md:px-14 md:pt-24">
+    <section id="topo" ref={constraintsRef} className="relative isolate overflow-hidden px-4 pt-28 pb-12 md:px-14 md:pt-36">
       <DotPattern
         width={22}
         height={22}
@@ -71,7 +69,7 @@ export function Hero({ repoCount }: { repoCount: number }) {
       />
 
       <motion.p
-        className="mb-3 font-mono text-xs text-sun"
+        className="mb-3 font-mono text-xs text-brand"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.1 }}
@@ -79,15 +77,14 @@ export function Hero({ repoCount }: { repoCount: number }) {
         {"// olá, eu sou o"}
       </motion.p>
 
-      <motion.h1
-        style={{ y: titleY }}
+      <h1
         className="text-[clamp(4.2rem,17vw,15.5rem)] leading-[0.82] font-extrabold tracking-[-0.045em]"
       >
         <AnimatedWord word={profile.firstName} delay={0} />
         <span className="flex items-end md:pl-[12vw]">
           <AnimatedWord word={profile.lastName} delay={0.18} />
           <motion.span
-            className="text-sun"
+            className="text-brand"
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
             transition={{ delay: 0.7, type: "spring", stiffness: 300, damping: 12 }}
@@ -95,9 +92,9 @@ export function Hero({ repoCount }: { repoCount: number }) {
             .
           </motion.span>
         </span>
-      </motion.h1>
+      </h1>
 
-      <div className="mt-10 grid items-end gap-10 md:grid-cols-[1.2fr_auto_auto]">
+      <div className="mt-10 grid items-end gap-10 md:grid-cols-[1.2fr_auto_auto] lg:grid-cols-[1fr_auto]">
         <motion.p
           className="max-w-[30ch] text-xl leading-snug md:text-2xl"
           initial={{ opacity: 0, y: 20 }}
@@ -105,7 +102,7 @@ export function Hero({ repoCount }: { repoCount: number }) {
           transition={{ delay: 0.5, duration: 0.8, ease }}
         >
           Desenvolvedor de software que gosta de transformar{" "}
-          <em className="font-serif text-[1.12em] text-sun">ideias soltas</em> em interfaces que funcionam de
+          <em className="font-semibold not-italic text-brand">ideias soltas</em> em interfaces que funcionam de
           verdade — do Figma ao banco de dados.
         </motion.p>
 
@@ -118,7 +115,7 @@ export function Hero({ repoCount }: { repoCount: number }) {
           initial={{ opacity: 0, rotate: 12, y: 40 }}
           animate={{ opacity: 1, rotate: 4, y: 0 }}
           transition={{ delay: 0.6, type: "spring", stiffness: 120, damping: 14 }}
-          className="relative w-44 cursor-grab justify-self-end bg-[#fffdf8] p-2.5 pb-3.5 shadow-[0_18px_40px_-18px_rgba(20,33,61,0.5)] md:w-48"
+          className="relative z-10 w-44 cursor-grab justify-self-end bg-[#fffdf8] p-2.5 pb-3.5 shadow-[0_18px_40px_-18px_rgba(0,0,0,0.45)] md:w-48 lg:absolute lg:top-36 lg:right-14 lg:w-56 xl:right-24"
         >
           <Image
             src={profile.avatar}
@@ -129,7 +126,7 @@ export function Hero({ repoCount }: { repoCount: number }) {
             draggable={false}
             className="aspect-square w-full bg-paper-deep object-cover saturate-[.85]"
           />
-          <figcaption className="mt-2 text-center font-serif text-base leading-tight text-[#14213d] italic">
+          <figcaption className="mt-2 text-center font-heading text-sm leading-tight font-medium text-[#161415]">
             eu, provavelmente pensando em código
           </figcaption>
           <span className="absolute -top-3 -left-3 flex items-center gap-1 rounded-full bg-ink px-2 py-1 font-mono text-[10px] text-paper">
@@ -144,7 +141,7 @@ export function Hero({ repoCount }: { repoCount: number }) {
       <ul className="mt-14 flex flex-wrap gap-x-9 gap-y-2 border-t pt-5 font-mono text-xs">
         {heroFacts.map((fact) => (
           <li key={fact.label}>
-            <span className="mr-2 text-sun">
+            <span className="mr-2 text-brand">
               {fact.label} <span className="text-muted-foreground">→</span>
             </span>
             {fact.value}

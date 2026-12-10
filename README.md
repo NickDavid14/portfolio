@@ -21,7 +21,9 @@ Sou estudante de **Engenharia de Computação na UFC** e técnico em informátic
 | Framework | [Next.js 16](https://nextjs.org) (App Router, Cache Components) + React 19 |
 | Linguagem | TypeScript |
 | Estilo | [Tailwind CSS 4](https://tailwindcss.com) |
-| Componentes | [shadcn/ui](https://ui.shadcn.com) (Radix) e [Magic UI](https://magicui.design) |
+| Componentes | [shadcn/ui](https://ui.shadcn.com) (Radix), [Magic UI](https://magicui.design) e [Aceternity UI](https://ui.aceternity.com) |
+| Tipografia | Funnel Display, Funnel Sans e JetBrains Mono |
+| Logos | [Simple Icons](https://simpleicons.org) via `@icons-pack/react-simple-icons` |
 | Animações | [Motion](https://motion.dev) |
 | Extras | [cmdk](https://cmdk.paco.me) no terminal, [Sonner](https://sonner.emilkowal.ski) nos avisos, [Lucide](https://lucide.dev) nos ícones |
 

@@ -17,7 +17,7 @@ export function Projects({ projects, live, total }: ProjectsResult) {
             href={`${profile.links.github}?tab=repositories`}
             target="_blank"
             rel="noopener"
-            className="border-b border-sun font-mono text-xs transition-colors hover:text-sun"
+            className="border-b border-brand font-mono text-xs transition-colors hover:text-brand"
           >
             ver tudo no github ↗
           </a>
@@ -39,7 +39,7 @@ export function Projects({ projects, live, total }: ProjectsResult) {
               rel="noopener"
               className="group grid grid-cols-[32px_1fr_auto] items-center gap-x-4 gap-y-2 border-b px-1 py-6 transition-all duration-300 hover:bg-foreground hover:px-5 hover:text-background md:grid-cols-[56px_1.1fr_1.4fr_auto] md:gap-6 md:py-7 md:hover:px-7"
             >
-              <span className="font-mono text-xs text-sun">{String(index + 1).padStart(2, "0")}</span>
+              <span className="font-mono text-xs text-brand">{String(index + 1).padStart(2, "0")}</span>
               <h3 className="text-2xl leading-none font-bold tracking-tight break-words capitalize md:text-4xl">
                 {project.name}
               </h3>
@@ -59,7 +59,7 @@ export function Projects({ projects, live, total }: ProjectsResult) {
                     </>
                   )}
                 </Badge>
-                <ArrowUpRightIcon className="size-6 transition-transform duration-300 group-hover:rotate-45 group-hover:text-sun" />
+                <ArrowUpRightIcon className="size-6 transition-transform duration-300 group-hover:rotate-45 group-hover:text-brand" />
               </div>
             </a>
           </Reveal>

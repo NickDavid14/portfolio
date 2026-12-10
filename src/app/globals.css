@@ -5,18 +5,21 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-sans: var(--font-bricolage);
-  --font-heading: var(--font-bricolage);
-  --font-serif: var(--font-instrument);
+  --font-sans: var(--font-funnel-sans);
+  --font-heading: var(--font-funnel-display);
   --font-mono: var(--font-jetbrains);
 
   --color-paper: var(--paper);
   --color-paper-deep: var(--paper-deep);
   --color-ink: var(--ink);
-  --color-sun: var(--sun);
-  --color-sun-soft: var(--sun-soft);
-  --color-mint: var(--mint);
+  --color-brand: var(--brand);
+  --color-brand-soft: var(--brand-soft);
+  --color-pop: var(--pop);
   --color-terminal: var(--terminal);
+  --color-code-text: var(--code-text);
+  --color-code-muted: var(--code-muted);
+  --color-code-key: var(--code-key);
+  --color-code-string: var(--code-string);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -66,48 +69,118 @@
   }
 }
 
-:root {
+:root,
+[data-palette="jangada"] {
+  --paper: #f4f1ea;
+  --paper-deep: #e6e0d2;
+  --ink: #0b3c49;
+  --brand: #f25c45;
+  --brand-soft: #ffd5cc;
+  --pop: #1f8a7a;
+  --terminal: #062a33;
+}
+
+.dark,
+.dark[data-palette="jangada"] {
+  --paper: #061e25;
+  --paper-deep: #0c2d36;
+  --ink: #e9f1ee;
+  --brand: #ff7a64;
+  --brand-soft: #4a221b;
+  --pop: #5cd1bf;
+  --terminal: #03161b;
+}
+
+[data-palette="mandacaru"] {
+  --paper: #efe7d6;
+  --paper-deep: #e1d4bb;
+  --ink: #1f3326;
+  --brand: #c4502f;
+  --brand-soft: #f2c9b9;
+  --pop: #b9851f;
+  --terminal: #16241b;
+}
+
+.dark[data-palette="mandacaru"] {
+  --paper: #111a13;
+  --paper-deep: #1a271d;
+  --ink: #ede4d0;
+  --brand: #e5734f;
+  --brand-soft: #4a2418;
+  --pop: #e9b44c;
+  --terminal: #0b120d;
+}
+
+[data-palette="jardim"] {
+  --paper: #f6f0ea;
+  --paper-deep: #ebe1d7;
+  --ink: #161415;
+  --brand: #d23f73;
+  --brand-soft: #f7d2df;
+  --pop: #5f8a62;
+  --terminal: #161415;
+}
+
+.dark[data-palette="jardim"] {
+  --paper: #0f0e0f;
+  --paper-deep: #1b191a;
+  --ink: #f3ece4;
+  --brand: #f37ba3;
+  --brand-soft: #4a1d2d;
+  --pop: #9cc59b;
+  --terminal: #080708;
+}
+
+[data-palette="por-do-sol"] {
   --paper: #f3eee4;
   --paper-deep: #e9e1d1;
   --ink: #14213d;
-  --sun: #ff6b35;
-  --sun-soft: #ffd6c4;
-  --mint: #23946b;
+  --brand: #ff6b35;
+  --brand-soft: #ffd6c4;
+  --pop: #23946b;
   --terminal: #10182c;
+}
+
+.dark[data-palette="por-do-sol"] {
+  --paper: #0f1626;
+  --paper-deep: #17203a;
+  --ink: #f1ead9;
+  --brand: #ff7a45;
+  --brand-soft: #4a2617;
+  --pop: #5fd3a4;
+  --terminal: #0a101e;
+}
+
+:root {
+  --code-text: color-mix(in oklab, white 85%, var(--terminal));
+  --code-muted: color-mix(in oklab, white 45%, var(--terminal));
+  --code-key: color-mix(in oklab, var(--brand) 75%, white);
+  --code-string: color-mix(in oklab, var(--pop) 55%, white);
 
   --background: var(--paper);
   --foreground: var(--ink);
   --card: var(--paper-deep);
   --card-foreground: var(--ink);
-  --popover: #fbf8f2;
+  --popover: color-mix(in oklab, var(--paper) 70%, white);
   --popover-foreground: var(--ink);
   --primary: var(--ink);
   --primary-foreground: var(--paper);
   --secondary: var(--paper-deep);
   --secondary-foreground: var(--ink);
   --muted: var(--paper-deep);
-  --muted-foreground: #4a5470;
-  --accent: var(--sun-soft);
+  --muted-foreground: color-mix(in oklab, var(--ink) 68%, var(--paper));
+  --accent: var(--brand-soft);
   --accent-foreground: var(--ink);
   --destructive: #d64545;
-  --border: rgb(20 33 61 / 0.16);
-  --input: rgb(20 33 61 / 0.22);
-  --ring: var(--sun);
+  --border: color-mix(in oklab, var(--ink) 16%, transparent);
+  --input: color-mix(in oklab, var(--ink) 22%, transparent);
+  --ring: var(--brand);
   --radius: 0.9rem;
 }
 
 .dark {
-  --paper: #0f1626;
-  --paper-deep: #17203a;
-  --ink: #f1ead9;
-  --sun-soft: #4a2617;
-  --mint: #5fd3a4;
-
-  --popover: #141d33;
-  --muted-foreground: #a6adc2;
+  --popover: var(--paper-deep);
   --destructive: #f07a7a;
-  --border: rgb(241 234 217 / 0.14);
-  --input: rgb(241 234 217 / 0.2);
 }
 
 @layer base {
@@ -120,8 +193,15 @@
   body {
     @apply bg-background text-foreground antialiased transition-colors duration-500;
   }
+  h1,
+  h2,
+  h3,
+  h4,
+  strong {
+    @apply font-heading;
+  }
   ::selection {
-    @apply bg-sun text-white;
+    @apply bg-brand text-white;
   }
   button:not(:disabled),
   [role="button"]:not(:disabled) {
@@ -130,11 +210,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  .animate-marquee {
+    animation-duration: calc(var(--duration) * 2);
+  }
+  .animate-spin-slow,
+  .animate-grain {
+    animation: none;
   }
 }

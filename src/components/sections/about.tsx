@@ -10,7 +10,7 @@ const skillIcons = [MessageCircleIcon, TimerIcon, PuzzleIcon, ZapIcon]
 
 function Highlight({ children }: { children: string }) {
   return (
-    <mark className="[background:linear-gradient(transparent_58%,var(--sun-soft)_58%)] px-0.5 text-inherit">
+    <mark className="[background:linear-gradient(transparent_58%,var(--brand-soft)_58%)] px-0.5 text-inherit">
       {children}
     </mark>
   )
@@ -34,20 +34,20 @@ export function About() {
         <Reveal delay={0.15}>
           <Card className="gap-0 rounded-3xl border py-0 ring-0">
             <CardContent className="p-7">
-              <h3 className="mb-3 font-mono text-xs font-semibold text-sun">fora do editor</h3>
+              <h3 className="mb-3 font-mono text-xs font-semibold text-brand">fora do editor</h3>
               <ul className="mb-8">
                 {softSkills.map((skill, index) => {
                   const Icon = skillIcons[index]
                   return (
                     <li key={skill} className="flex items-center gap-3 border-b border-dashed py-2.5 last:border-0">
-                      <Icon className="size-4 text-sun" />
+                      <Icon className="size-4 text-brand" />
                       {skill}
                     </li>
                   )
                 })}
               </ul>
 
-              <h3 className="mb-4 font-mono text-xs font-semibold text-sun">idiomas</h3>
+              <h3 className="mb-4 font-mono text-xs font-semibold text-brand">idiomas</h3>
               <ul className="space-y-4">
                 {languages.map((language) => (
                   <li key={language.name}>
