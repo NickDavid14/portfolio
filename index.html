@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nicolas David — Desenvolvedor de Software</title>
+  <meta name="description" content="Portfólio de Nicolas David, desenvolvedor de software full-stack do Ceará. React, Next.js, TypeScript, Node.js." />
+  <meta name="theme-color" content="#f3eee4" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2314213d'/><text x='50%25' y='58%25' text-anchor='middle' font-family='Georgia' font-style='italic' font-size='34' fill='%23ff6b35'>nd</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a href="#top" class="logo" aria-label="Início"><span>nd</span><i>.</i></a>
+    <nav class="nav-links" aria-label="Seções">
+      <a href="#sobre">sobre</a>
+      <a href="#log">trajetória</a>
+      <a href="#projetos">projetos</a>
+      <a href="#contato">contato</a>
+    </nav>
+    <div class="nav-meta">
+      <span class="dot" aria-hidden="true"></span>
+      <span>Ceará, BR · <time id="clock">--:--</time></span>
+      <button class="theme-btn" id="themeBtn" aria-label="Alternar tema">◐</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <p class="hero-kicker mono">// olá, eu sou o</p>
+      <h1 class="hero-title">
+        <span class="line"><span class="word">Nicolas</span></span>
+        <span class="line indent"><span class="word">David<em class="accent">.</em></span></span>
+      </h1>
+
+      <div class="hero-bottom">
+        <p class="hero-lead">
+          Desenvolvedor de software que gosta de transformar
+          <em>ideias soltas</em> em interfaces que funcionam de verdade —
+          do Figma ao banco de dados.
+        </p>
+
+        <figure class="polaroid" id="polaroid">
+          <img src="https://github.com/NickDavid14.png?size=400" alt="Foto de Nicolas David" width="200" height="200" loading="eager" />
+          <figcaption>eu, provavelmente pensando em código</figcaption>
+        </figure>
+
+        <div class="badge" aria-label="Aberto a oportunidades">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <defs><path id="circle" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0" /></defs>
+            <text><textPath href="#circle">aberto a oportunidades · aberto a oportunidades · </textPath></text>
+          </svg>
+          <span class="badge-core">↘</span>
+        </div>
+      </div>
+
+      <ul class="hero-facts mono">
+        <li><span>agora</span> Eng. de Computação @ UFC</li>
+        <li><span>foco</span> Front-end & Full-stack</li>
+        <li><span>stack</span> React · Next.js · TS · Node</li>
+      </ul>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>React</span><b>✺</b><span>Next.js</span><b>✺</b><span>TypeScript</span><b>✺</b><span>Node.js</span><b>✺</b><span>Prisma</span><b>✺</b><span>Tailwind</span><b>✺</b><span>Fastify</span><b>✺</b><span>Supabase</span><b>✺</b><span>Figma</span><b>✺</b><span>Python</span><b>✺</b>
+        <span>React</span><b>✺</b><span>Next.js</span><b>✺</b><span>TypeScript</span><b>✺</b><span>Node.js</span><b>✺</b><span>Prisma</span><b>✺</b><span>Tailwind</span><b>✺</b><span>Fastify</span><b>✺</b><span>Supabase</span><b>✺</b><span>Figma</span><b>✺</b><span>Python</span><b>✺</b>
+      </div>
+    </div>
+
+    <!-- SOBRE -->
+    <section class="section about" id="sobre">
+      <header class="section-head">
+        <span class="section-num mono">01</span>
+        <h2>Sobre <em>mim</em></h2>
+      </header>
+
+      <div class="about-grid">
+        <p class="about-text reveal">
+          Comecei no <mark>técnico em informática</mark> e não parei mais.
+          Hoje curso <mark>Engenharia de Computação na UFC</mark> e construo
+          produtos web de ponta a ponta. Sou <strong>proativo</strong>,
+          <strong>analítico</strong> e do tipo que pergunta "por quê?" antes de
+          sair codando — gosto de organização, de trabalho em equipe e de
+          entregar coisa bem feita.
+        </p>
+
+        <aside class="about-card reveal">
+          <h3 class="mono">fora do editor</h3>
+          <ul>
+            <li><span>💬</span> Comunicação clara</li>
+            <li><span>⏱</span> Gestão de tempo</li>
+            <li><span>🧩</span> Resolução de problemas</li>
+            <li><span>⚡</span> Proatividade</li>
+          </ul>
+          <h3 class="mono">idiomas</h3>
+          <div class="langs">
+            <div><span>Português</span><div class="bar"><i style="--w:100%"></i></div></div>
+            <div><span>Inglês</span><div class="bar"><i style="--w:62%"></i></div></div>
+            <div><span>Espanhol</span><div class="bar"><i style="--w:30%"></i></div></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- GIT LOG -->
+    <section class="section log" id="log">
+      <header class="section-head">
+        <span class="section-num mono">02</span>
+        <h2>git log <em>--minha-trajetória</em></h2>
+      </header>
+
+      <ol class="commits">
+        <li class="commit reveal">
+          <div class="commit-graph"><span class="node head"></span></div>
+          <div class="commit-body">
+            <p class="commit-meta mono"><span class="hash">a7f3c21</span> <span class="tag tag-head">HEAD → atlas</span> <time>08/2026 – 11/2026</time></p>
+            <h3>Atlas <small>Desenvolvimento full-stack</small></h3>
+            <ul class="diff mono">
+              <li class="add">+ landing page do projeto, do zero</li>
+              <li class="add">+ front-end e back-end com Next.js, React e TypeScript</li>
+              <li class="add">+ API em Node.js com Prisma</li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="commit reveal">
+          <div class="commit-graph"><span class="node"></span></div>
+          <div class="commit-body">
+            <p class="commit-meta mono"><span class="hash">e19b04d</span> <span class="tag">ufc</span> <time>2026 – 2030</time></p>
+            <h3>Universidade Federal do Ceará <small>Engenharia de Computação</small></h3>
+            <ul class="diff mono">
+              <li class="add">+ começo da graduação</li>
+              <li class="mod">~ em andamento, compilando conhecimento</li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="commit reveal">
+          <div class="commit-graph"><span class="node"></span></div>
+          <div class="commit-body">
+            <p class="commit-meta mono"><span class="hash">5cd2e88</span> <span class="tag">amontada-valley</span> <time>10/2025 – 12/2025 · 2026</time></p>
+            <h3>Amontada Valley <small>Front-end → Full-stack</small></h3>
+            <ul class="diff mono">
+              <li class="del">- página antiga</li>
+              <li class="add">+ refatoração completa com componentes React</li>
+              <li class="add">+ design no Figma antes de escrever a primeira linha</li>
+              <li class="add">+ formação em desenvolvimento full-stack</li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="commit reveal">
+          <div class="commit-graph"><span class="node"></span></div>
+          <div class="commit-body">
+            <p class="commit-meta mono"><span class="hash">0b9a4f1</span> <span class="tag">estágio</span> <time>07/2025 – 10/2025</time></p>
+            <h3>Xplora Startup <small>Estágio técnico · Front-end</small></h3>
+            <ul class="diff mono">
+              <li class="add">+ landing page da startup</li>
+              <li class="add">+ design da página no Figma</li>
+              <li class="add">+ presença da startup no LinkedIn</li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="commit reveal">
+          <div class="commit-graph"><span class="node root"></span></div>
+          <div class="commit-body">
+            <p class="commit-meta mono"><span class="hash">1n1t000</span> <span class="tag">main</span> <time>2023 – 2025</time></p>
+            <h3>EEEP Luiz Gonzaga Fonseca Mota <small>Técnico em Informática</small></h3>
+            <ul class="diff mono">
+              <li class="add">+ git init — o primeiro commit de tudo</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- PROJETOS -->
+    <section class="section projects" id="projetos">
+      <header class="section-head">
+        <span class="section-num mono">03</span>
+        <h2>Coisas que <em>construí</em></h2>
+        <a class="head-link mono" href="https://github.com/NickDavid14?tab=repositories" target="_blank" rel="noopener">ver tudo no github ↗</a>
+      </header>
+      <p class="projects-note mono" id="projectsNote">carregando repositórios direto do GitHub…</p>
+      <div class="project-list" id="projectList"></div>
+    </section>
+
+    <!-- STACK -->
+    <section class="section stack" id="stack">
+      <header class="section-head">
+        <span class="section-num mono">04</span>
+        <h2>Minha <em>caixa de ferramentas</em></h2>
+      </header>
+
+      <div class="stack-grid">
+        <pre class="pkg reveal" aria-label="Lista de tecnologias"><code><span class="c">// package.json — nicolas-david</span>
+{
+  <span class="k">"name"</span>: <span class="s">"nicolas-david"</span>,
+  <span class="k">"version"</span>: <span class="s">"2026.12.0"</span>,
+  <span class="k">"dependencies"</span>: {
+    <span class="k">"front"</span>:  [<span class="s" data-t>"React"</span>, <span class="s" data-t>"Next.js"</span>, <span class="s" data-t>"Tailwind CSS"</span>, <span class="s" data-t>"HTML/CSS"</span>],
+    <span class="k">"back"</span>:   [<span class="s" data-t>"Node.js"</span>, <span class="s" data-t>"Express"</span>, <span class="s" data-t>"Fastify"</span>],
+    <span class="k">"data"</span>:   [<span class="s" data-t>"Prisma"</span>, <span class="s" data-t>"Supabase"</span>],
+    <span class="k">"langs"</span>:  [<span class="s" data-t>"TypeScript"</span>, <span class="s" data-t>"JavaScript"</span>, <span class="s" data-t>"Python"</span>],
+    <span class="k">"tools"</span>:  [<span class="s" data-t>"Git"</span>, <span class="s" data-t>"GitHub"</span>, <span class="s" data-t>"Vite"</span>, <span class="s" data-t>"Figma"</span>]
+  },
+  <span class="k">"devDependencies"</span>: {
+    <span class="k">"café"</span>: <span class="s">"^∞"</span>
+  }
+}</code></pre>
+
+        <div class="certs">
+          <h3 class="mono">certificados</h3>
+          <article class="ticket reveal">
+            <span class="ticket-org mono">Rocketseat</span>
+            <strong>T5 — Fullstack</strong>
+          </article>
+          <article class="ticket reveal">
+            <span class="ticket-org mono">AWS Academy</span>
+            <strong>Cloud Foundations</strong>
+          </article>
+          <article class="ticket reveal">
+            <span class="ticket-org mono">Google</span>
+            <strong>Cybersecurity Professional</strong>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section class="section contact" id="contato">
+      <p class="mono contact-kicker">// próximo commit?</p>
+      <h2 class="contact-title">Bora construir<br /><em>algo juntos?</em></h2>
+
+      <button class="email" id="emailBtn" data-email="nickdavid.dev@gmail.com">
+        <span class="email-text">nickdavid.dev@gmail.com</span>
+        <span class="email-hint mono" id="emailHint">clique pra copiar</span>
+      </button>
+
+      <ul class="socials">
+        <li><a href="https://github.com/NickDavid14" target="_blank" rel="noopener"><span>GitHub</span><i>↗</i></a></li>
+        <li><a href="https://www.linkedin.com/in/nicolas-david-aab005300/" target="_blank" rel="noopener"><span>LinkedIn</span><i>↗</i></a></li>
+        <li><a href="mailto:nickdavid.dev@gmail.com"><span>E-mail</span><i>↗</i></a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer mono">
+    <span>© <span id="year">2026</span> Nicolas David</span>
+    <span>feito à mão, sem template ☕</span>
+    <button class="term-toggle" id="termToggle">&gt;_ abrir terminal</button>
+  </footer>
+
+  <!-- TERMINAL EASTER EGG -->
+  <div class="term" id="term" role="dialog" aria-label="Terminal" hidden>
+    <div class="term-bar">
+      <span></span><span></span><span></span>
+      <p class="mono">nicolas@portfolio:~</p>
+      <button id="termClose" aria-label="Fechar terminal">×</button>
+    </div>
+    <div class="term-out mono" id="termOut"></div>
+    <form class="term-in mono" id="termForm">
+      <label for="termInput">$</label>
+      <input id="termInput" autocomplete="off" spellcheck="false" />
+    </form>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
