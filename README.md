@@ -1,5 +1,7 @@
 # Nicolas David — Portfólio
 
+**Veja no ar:** [nicolasdavid.vercel.app](https://nicolasdavid.vercel.app)
+
 Este repositório guarda o meu **portfólio pessoal**: o lugar onde eu conto quem sou, por onde passei e o que ando construindo como desenvolvedor de software.
 
 Sou estudante de **Engenharia de Computação na UFC** e técnico em informática, com experiência em **front-end e full-stack** em projetos como Atlas, Amontada Valley e Xplora Startup.
