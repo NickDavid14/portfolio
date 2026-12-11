@@ -1,31 +1,30 @@
-import { CommandMenuProvider } from "@/components/command-menu"
+import { SiteFooter } from "@/components/layout/site-footer"
+import { SiteHeader } from "@/components/layout/site-header"
+import { CommandMenuProvider } from "@/components/navigation/command-menu"
 import { About } from "@/components/sections/about"
 import { Contact } from "@/components/sections/contact"
 import { Hero } from "@/components/sections/hero"
+import { Journey } from "@/components/sections/journey"
 import { Projects } from "@/components/sections/projects"
+import { Stack } from "@/components/sections/stack"
 import { StackMarquee } from "@/components/sections/stack-marquee"
-import { Timeline } from "@/components/sections/timeline"
-import { Toolbox } from "@/components/sections/toolbox"
-import { SiteFooter } from "@/components/site-footer"
-import { SiteHeader } from "@/components/site-header"
-import { getProjects } from "@/lib/github"
+import { PersonSchema } from "@/components/seo/person-schema"
+import { getRepositories } from "@/lib/github"
 
 export default async function Home() {
-  const projects = await getProjects()
+  const repositories = await getRepositories()
 
   return (
     <CommandMenuProvider>
-      <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-50 overflow-hidden opacity-[0.07]">
-        <div className="absolute -inset-1/2 animate-grain bg-[url('/grain.svg')]" />
-      </div>
+      <PersonSchema />
       <SiteHeader />
-      <main className="overflow-x-clip">
-        <Hero repoCount={projects.total} />
+      <main id="conteudo" className="overflow-x-clip">
+        <Hero />
         <StackMarquee />
-        <About />
-        <Timeline />
-        <Projects {...projects} />
-        <Toolbox />
+        <About repoCount={repositories.live ? repositories.total : null} />
+        <Stack />
+        <Projects {...repositories} />
+        <Journey />
         <Contact />
       </main>
       <SiteFooter />

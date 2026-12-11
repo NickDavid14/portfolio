@@ -1,12 +1,19 @@
+export const site = {
+  url: "https://nicolasdavid.vercel.app",
+  tagline: ["Engineering", "Software", "Innovation"],
+} as const
+
 export const profile = {
   name: "Nicolas David",
-  firstName: "Nicolas",
-  lastName: "David",
-  role: "Desenvolvedor de Software",
-  location: "Ceará, BR",
-  timeZone: "America/Fortaleza",
+  fullName: "Nicolas David Alves dos Santos",
+  initials: "ND",
+  role: "Engenharia de Computação e Desenvolvimento de Software",
+  shortRole: "Desenvolvedor de software",
+  city: "Sobral, CE",
+  coordinates: "3.69°S · 40.35°W",
+  photoPlace: "Amontada, CE",
   email: "nickdavid.dev@gmail.com",
-  avatar: "https://avatars.githubusercontent.com/u/163487840",
+  avatar: "/images/nicolas-david.webp",
   githubUser: "NickDavid14",
   links: {
     github: "https://github.com/NickDavid14",
@@ -14,109 +21,93 @@ export const profile = {
   },
 } as const
 
-export const heroFacts = [
-  { label: "agora", value: "Eng. de Computação @ UFC" },
-  { label: "foco", value: "Front-end & Full-stack" },
-  { label: "stack", value: "React · Next.js · TS · Node" },
+export const hero = {
+  statement: "Construo software com lógica de engenharia: entender o problema, estruturar a solução e fazer funcionar.",
+  context: "Estudante de Engenharia de Computação na UFC, em Sobral. Front-end e full-stack com React, Next.js e TypeScript.",
+} as const
+
+export const about = {
+  paragraphs: [
+    "Comecei a programar no técnico em informática, em 2023, e não parei mais. Hoje curso Engenharia de Computação na Universidade Federal do Ceará, em Sobral, e divido o tempo entre a graduação e projetos reais de software.",
+    "Gosto da parte que vem antes do código: entender o problema, perguntar por quê e desenhar a estrutura. Depois, gosto de ver a solução funcionando nas mãos de quem usa, seja uma landing page, um painel de dados ou uma API.",
+    "Não sei tudo, e é isso que me move: construir, testar, ajustar e evoluir a cada projeto.",
+  ],
+  facts: [
+    { label: "Formação", value: "Engenharia de Computação · UFC Sobral", detail: "2026 — 2030" },
+    { label: "Base técnica", value: "Técnico em Informática · EEEP Luiz Gonzaga Fonseca Mota", detail: "2023 — 2025" },
+    { label: "Foco", value: "Front-end e full-stack", detail: "React · Next.js · TypeScript · Node.js" },
+    { label: "Idiomas", value: "Português nativo · Inglês intermediário · Espanhol básico", detail: null },
+  ],
+  principles: ["Comunicação clara", "Gestão de tempo", "Resolução de problemas", "Proatividade"],
+} as const
+
+export const stats = [
+  { label: "Projetos profissionais", value: 3 },
+  { label: "Certificações", value: 3 },
+  { label: "Código desde", value: 2023 },
 ] as const
 
-export const softSkills = [
-  "Comunicação clara",
-  "Gestão de tempo",
-  "Resolução de problemas",
-  "Proatividade",
-] as const
-
-export const languages = [
-  { name: "Português", level: 100, label: "nativo" },
-  { name: "Inglês", level: 62, label: "intermediário" },
-  { name: "Espanhol", level: 30, label: "básico" },
-] as const
-
-export type DiffLine = { type: "add" | "del" | "mod"; text: string }
-
-export type Commit = {
-  hash: string
-  branch: string
+export type JourneyStep = {
+  id: string
   period: string
-  title: string
-  subtitle: string
-  diff: DiffLine[]
   year: string
-  head?: boolean
+  place: string
+  role: string
+  learnings: string[]
+  current?: boolean
 }
 
-export const commits: Commit[] = [
+export const journey: JourneyStep[] = [
   {
-    hash: "a7f3c21",
+    id: "atlas",
     year: "2026",
-    branch: "HEAD → atlas",
-    period: "08/2026 – 11/2026",
-    title: "Atlas",
-    subtitle: "Desenvolvimento full-stack",
-    head: true,
-    diff: [
-      { type: "add", text: "landing page do projeto, do zero" },
-      { type: "add", text: "front-end e back-end com Next.js, React e TypeScript" },
-      { type: "add", text: "API em Node.js com Prisma" },
+    period: "08/2026 — 11/2026",
+    place: "Atlas",
+    role: "Desenvolvimento full-stack",
+    current: true,
+    learnings: [
+      "Landing page do projeto, do zero",
+      "Front-end e back-end com Next.js, React e TypeScript",
+      "API em Node.js com Prisma",
     ],
   },
   {
-    hash: "e19b04d",
+    id: "ufc",
     year: "2026",
-    branch: "ufc",
-    period: "2026 – 2030",
-    title: "Universidade Federal do Ceará",
-    subtitle: "Engenharia de Computação",
-    diff: [
-      { type: "add", text: "começo da graduação" },
-      { type: "mod", text: "em andamento, compilando conhecimento" },
-    ],
+    period: "2026 — 2030",
+    place: "Universidade Federal do Ceará · Sobral",
+    role: "Engenharia de Computação",
+    learnings: ["Início da graduação", "Em andamento"],
   },
   {
-    hash: "5cd2e88",
+    id: "amontada-valley",
     year: "2025",
-    branch: "amontada-valley",
-    period: "10/2025 – 12/2025 · 2026",
-    title: "Amontada Valley",
-    subtitle: "Front-end → Full-stack",
-    diff: [
-      { type: "add", text: "refatoração completa com componentes React" },
-      { type: "add", text: "design no Figma antes da primeira linha de código" },
-      { type: "add", text: "formação em desenvolvimento full-stack" },
+    period: "10/2025 — 12/2025 · 2026",
+    place: "Amontada Valley",
+    role: "Front-end → Full-stack",
+    learnings: [
+      "Refatoração completa do site com componentes React",
+      "Design no Figma antes da primeira linha de código",
+      "Formação em desenvolvimento full-stack",
     ],
   },
   {
-    hash: "0b9a4f1",
+    id: "xplora",
     year: "2025",
-    branch: "estágio",
-    period: "07/2025 – 10/2025",
-    title: "Xplora Startup",
-    subtitle: "Estágio técnico · Front-end",
-    diff: [
-      { type: "add", text: "landing page da startup" },
-      { type: "add", text: "design da página no Figma" },
-      { type: "add", text: "presença da startup no LinkedIn" },
-    ],
+    period: "07/2025 — 10/2025",
+    place: "Xplora Startup",
+    role: "Estágio técnico · Front-end",
+    learnings: ["Landing page da startup", "Design da página no Figma", "Presença da startup no LinkedIn"],
   },
   {
-    hash: "1n1t000",
+    id: "eeep",
     year: "2023",
-    branch: "main",
-    period: "2023 – 2025",
-    title: "EEEP Luiz Gonzaga Fonseca Mota",
-    subtitle: "Técnico em Informática",
-    diff: [{ type: "add", text: "git init — o primeiro commit de tudo" }],
+    period: "2023 — 2025",
+    place: "EEEP Luiz Gonzaga Fonseca Mota",
+    role: "Técnico em Informática",
+    learnings: ["Primeiro contato com programação", "Base em lógica, web e desenvolvimento"],
   },
 ]
-
-export const stack = {
-  front: ["React", "Next.js", "Tailwind CSS", "HTML/CSS"],
-  back: ["Node.js", "Express", "Fastify"],
-  data: ["Prisma", "Supabase"],
-  langs: ["TypeScript", "JavaScript", "Python"],
-  tools: ["Git", "GitHub", "Vite", "Figma"],
-} as const
 
 export const certificates = [
   { issuer: "Rocketseat", title: "T5 — Fullstack" },
@@ -124,26 +115,12 @@ export const certificates = [
   { issuer: "Google", title: "Cybersecurity Professional" },
 ] as const
 
-export const fallbackProjects = [
-  {
-    name: "Atlas",
-    description: "Plataforma full-stack: landing page, front e back com Next.js, TypeScript e Prisma.",
-    language: "TypeScript",
-    url: profile.links.github,
-    stars: 0,
-  },
-  {
-    name: "Amontada Valley",
-    description: "Refatoração completa da página com componentes React e design no Figma.",
-    language: "React",
-    url: profile.links.github,
-    stars: 0,
-  },
-  {
-    name: "Xplora Startup",
-    description: "Landing page da startup, do Figma ao deploy.",
-    language: "Front-end",
-    url: profile.links.github,
-    stars: 0,
-  },
-]
+export const navigation = [
+  { id: "sobre", label: "Sobre" },
+  { id: "stack", label: "Stack" },
+  { id: "projetos", label: "Projetos" },
+  { id: "trajetoria", label: "Trajetória" },
+  { id: "contato", label: "Contato" },
+] as const
+
+export type SectionId = (typeof navigation)[number]["id"]

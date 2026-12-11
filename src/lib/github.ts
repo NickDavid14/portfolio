@@ -1,13 +1,15 @@
 import { cacheLife } from "next/cache"
 
-import { fallbackProjects, profile } from "@/content/profile"
+import { profile } from "@/content/profile"
+import { hiddenRepositories, repositoryDetails, repositoryOrder } from "@/content/repositories"
 
-export type Project = {
+export type Repository = {
   name: string
-  description: string
-  language: string
+  description: string | null
+  language: string | null
   url: string
-  stars: number
+  homepage: string | null
+  pushedAt: string
 }
 
 type GitHubRepo = {
@@ -15,14 +17,19 @@ type GitHubRepo = {
   description: string | null
   language: string | null
   html_url: string
-  stargazers_count: number
+  homepage: string | null
   fork: boolean
   pushed_at: string
 }
 
-export type ProjectsResult = { projects: Project[]; live: boolean; total: number }
+export type RepositoriesResult = { repositories: Repository[]; total: number; live: boolean }
 
-export async function getProjects(limit = 6): Promise<ProjectsResult> {
+function rank(name: string) {
+  const index = repositoryOrder.indexOf(name)
+  return index === -1 ? repositoryOrder.length : index
+}
+
+export async function getRepositories(): Promise<RepositoriesResult> {
   "use cache"
   cacheLife("hours")
 
@@ -36,25 +43,25 @@ export async function getProjects(limit = 6): Promise<ProjectsResult> {
     const repos = ((await response.json()) as GitHubRepo[]).filter(
       (repo) => !repo.fork && repo.name.toLowerCase() !== profile.githubUser.toLowerCase()
     )
-    if (repos.length === 0) throw new Error("Nenhum repositório público")
 
-    const projects = repos
-      .toSorted(
-        (a, b) =>
-          b.stargazers_count - a.stargazers_count ||
-          Date.parse(b.pushed_at) - Date.parse(a.pushed_at)
-      )
-      .slice(0, limit)
-      .map((repo) => ({
-        name: repo.name.replace(/[-_]/g, " "),
-        description: repo.description ?? "Projeto no GitHub — dá uma olhada no código.",
-        language: repo.language ?? "code",
-        url: repo.html_url,
-        stars: repo.stargazers_count,
-      }))
+    const listed = repos
+      .filter((repo) => !hiddenRepositories.includes(repo.name))
+      .map((repo, index) => ({ repo, index }))
+      .toSorted((a, b) => rank(a.repo.name) - rank(b.repo.name) || a.index - b.index)
+      .map(({ repo }) => {
+        const details = repositoryDetails[repo.name] ?? {}
+        return {
+          name: details.name ?? repo.name.replace(/[-_]/g, " "),
+          description: details.description ?? repo.description,
+          language: repo.language,
+          url: repo.html_url,
+          homepage: repo.homepage || null,
+          pushedAt: repo.pushed_at,
+        }
+      })
 
-    return { projects, live: true, total: repos.length }
+    return { total: repos.length, live: true, repositories: listed }
   } catch {
-    return { projects: fallbackProjects, live: false, total: fallbackProjects.length }
+    return { repositories: [], total: 0, live: false }
   }
 }

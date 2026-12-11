@@ -1,68 +1,88 @@
 "use client"
 
-import { motion } from "motion/react"
-import { ArrowUpRightIcon, CopyIcon, MailIcon } from "lucide-react"
+import { ArrowUpRightIcon, CopyIcon } from "lucide-react"
 
-import { copyEmail } from "@/components/command-menu"
-import { GitHubIcon, LinkedInIcon } from "@/components/icons"
-import { Button } from "@/components/ui/button"
+import { Signature } from "@/components/brand/signature"
+import { GitHubIcon, LinkedInIcon } from "@/components/brand/social-icons"
+import { Reveal } from "@/components/motion/reveal"
+import { copyEmail } from "@/components/navigation/command-menu"
 import { profile } from "@/content/profile"
 
-const socials = [
-  { label: "GitHub", href: profile.links.github, icon: GitHubIcon },
-  { label: "LinkedIn", href: profile.links.linkedin, icon: LinkedInIcon },
-  { label: "E-mail", href: `mailto:${profile.email}`, icon: MailIcon },
+const channels = [
+  { code: "E.01", label: "E-mail", value: "Escrever um e-mail", href: `mailto:${profile.email}`, icon: null },
+  { code: "E.02", label: "GitHub", value: `@${profile.githubUser}`, href: profile.links.github, icon: GitHubIcon },
+  { code: "E.03", label: "LinkedIn", value: "Nicolas David", href: profile.links.linkedin, icon: LinkedInIcon },
 ]
 
 export function Contact() {
   return (
-    <section id="contato" className="scroll-mt-20 px-4 pt-20 pb-24 text-center md:px-14 md:pt-32">
-      <p className="font-mono text-xs text-brand">{"// próximo commit?"}</p>
+    <section id="contato" aria-labelledby="contato-title" className="frame pt-24 pb-16 md:pt-36 md:pb-24">
+      <div className="flex items-center gap-4 border-t border-line-strong pt-4">
+        <span className="label text-signal-ink">05</span>
+        <span className="label text-muted-foreground">Contato</span>
+      </div>
 
-      <motion.h2
-        initial={{ opacity: 0, scale: 0.94 }}
-        whileInView={{ opacity: 1, scale: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.8, ease: [0.2, 0.8, 0.2, 1] }}
-        className="mt-3 mb-12 text-[clamp(3rem,10vw,8.5rem)] leading-[0.9] font-extrabold tracking-[-0.045em]"
-      >
-        Bora construir
-        <br />
-        <em className="not-italic text-brand">algo juntos?</em>
-      </motion.h2>
-
-      <button
-        type="button"
-        onClick={copyEmail}
-        className="group inline-flex flex-col items-center gap-2"
-      >
-        <span className="border-b-[3px] border-brand pb-1 text-xl font-semibold tracking-tight break-all transition-colors group-hover:text-brand md:text-4xl">
-          {profile.email}
-        </span>
-        <span className="flex items-center gap-1.5 font-mono text-xs text-muted-foreground">
-          <CopyIcon className="size-3" />
-          clique pra copiar
-        </span>
-      </button>
-
-      <ul className="mt-14 flex flex-wrap justify-center gap-3">
-        {socials.map(({ label, href, icon: Icon }) => (
-          <li key={label}>
-            <Button
-              asChild
-              variant="outline"
-              size="lg"
-              className="group/social h-12 rounded-full border-[1.5px] border-foreground px-6 text-base font-semibold hover:bg-foreground hover:text-background"
+      <div className="mt-10 grid gap-14 md:grid-cols-12 md:gap-x-6">
+        <div className="md:col-span-7">
+          <Reveal>
+            <h2
+              id="contato-title"
+              className="font-display text-[clamp(2.75rem,9vw,8rem)] leading-[0.88] tracking-[-0.045em] uppercase"
             >
-              <a href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer">
-                <Icon className="size-4" />
-                {label}
-                <ArrowUpRightIcon className="transition-transform group-hover/social:translate-x-0.5 group-hover/social:-translate-y-0.5 group-hover/social:text-brand" />
-              </a>
-            </Button>
-          </li>
-        ))}
-      </ul>
+              Vamos construir algo?
+            </h2>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <p className="mt-6 max-w-md text-lg text-muted-foreground">
+              Aberto a oportunidades, projetos e boas conversas sobre engenharia e software.
+            </p>
+            <button
+              type="button"
+              onClick={copyEmail}
+              className="group mt-10 inline-flex max-w-full flex-col items-start gap-2 text-left"
+            >
+              <span className="border-b-2 border-signal pb-1 text-xl font-semibold tracking-tight break-all transition-colors group-hover:text-signal-ink md:text-3xl">
+                {profile.email}
+              </span>
+              <span className="label flex items-center gap-1.5 text-muted-foreground">
+                <CopyIcon className="size-3" />
+                clique para copiar
+              </span>
+            </button>
+          </Reveal>
+        </div>
+
+        <Reveal delay={0.15} className="md:col-span-4 md:col-start-9 md:self-end">
+          <ul className="border-t border-line">
+            {channels.map(({ code, label, value, href, icon: Icon }) => (
+              <li key={code}>
+                <a
+                  href={href}
+                  {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  className="group flex items-center gap-4 border-b border-line py-4 transition-[padding] duration-300 hover:pl-2"
+                >
+                  <span className="label w-10 text-muted-foreground">{code}</span>
+                  <span className="flex-1">
+                    <span className="label block text-muted-foreground">{label}</span>
+                    <span className="mt-0.5 flex items-center gap-2 text-base tracking-tight break-all">
+                      {Icon && <Icon className="size-3.5 shrink-0" />}
+                      {value}
+                    </span>
+                  </span>
+                  <ArrowUpRightIcon className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-signal-ink" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+      </div>
+
+      <div className="mt-24 flex flex-col gap-3 border-t border-line pt-6 md:mt-32 md:flex-row md:items-center md:justify-between">
+        <Signature className="font-display text-[clamp(1.5rem,4vw,2.75rem)] tracking-[-0.025em]" />
+        <p className="label text-muted-foreground">
+          {profile.city} · {profile.coordinates}
+        </p>
+      </div>
     </section>
   )
 }
